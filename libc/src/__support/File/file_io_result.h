@@ -29,7 +29,7 @@ struct FileIOResult {
 
   constexpr bool has_error() { return error != 0; }
 
-  constexpr operator size_t() { return value; }
+  constexpr explicit operator size_t() { return value; }
 };
 
 } // namespace LIBC_NAMESPACE_DECL

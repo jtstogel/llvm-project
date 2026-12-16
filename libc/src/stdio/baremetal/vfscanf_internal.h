@@ -34,7 +34,7 @@ public:
   LIBC_INLINE char getc() {
     char c;
     auto result = read_internal(&c, 1, stream);
-    if (result != 1)
+    if (result.has_error() || result.value != 1)
       return '\0';
     return c;
   }
