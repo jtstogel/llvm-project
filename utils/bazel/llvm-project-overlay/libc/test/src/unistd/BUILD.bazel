@@ -18,6 +18,7 @@ libc_test(
         "//libc/src/fcntl:open",
         "//libc/src/unistd:access",
         "//libc/src/unistd:close",
+        "//libc/src/unistd:getuid",
         "//libc/src/unistd:unlink",
     ],
 )

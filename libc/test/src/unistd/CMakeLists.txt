@@ -29,6 +29,7 @@ add_libc_test(
     libc.src.fcntl.open
     libc.src.unistd.access
     libc.src.unistd.close
+    libc.src.unistd.getuid
     libc.src.unistd.unlink
     libc.test.UnitTest.ErrnoCheckingTest
     libc.test.UnitTest.ErrnoSetterMatcher

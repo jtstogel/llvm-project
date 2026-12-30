@@ -32,6 +32,7 @@
 #include "src/unistd/chdir.h"
 #include "src/unistd/close.h"
 #include "src/unistd/getcwd.h"
+#include "src/unistd/geteuid.h"
 #include "src/unistd/getpid.h"
 #include "src/unistd/symlinkat.h"
 #include "src/unistd/unlinkat.h"
@@ -441,6 +442,11 @@ TEST_F(LlvmLibcRealpathTest, ErrorsWithNoEntWhenComponentDoesNotExist) {
 }
 
 TEST_F(LlvmLibcRealpathTest, ErrorsWithNoAccessWhenDirectoryNotSearchable) {
+  // Root permissions bypass directory search permission checks,
+  // so there's nothing to test here under a root user.
+  if (LIBC_NAMESPACE::geteuid() == 0)
+    return;
+
   TestDir test_dir;
   ASSERT_TRUE(create_test_dir("ErrorsWithNoAccessWhenDirectoryNotSearchable",
                               test_dir));

@@ -423,6 +423,7 @@ add_libc_test(
     libc.src.unistd.chdir
     libc.src.unistd.close
     libc.src.unistd.getcwd
+    libc.src.unistd.geteuid
     libc.src.unistd.getpid
     libc.src.unistd.symlinkat
     libc.src.unistd.unlinkat
